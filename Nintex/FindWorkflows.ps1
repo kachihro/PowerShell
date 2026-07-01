@@ -1,3 +1,29 @@
+<#
+.SYNOPSIS
+    Discovers site- and list-level SharePoint 2013 workflows across a set of site collections.
+
+.DESCRIPTION
+    Loads the SharePoint Client/Workflow assemblies, connects to each site
+    collection listed in a text file, and recursively enumerates every
+    subsite. For each web it lists site-level workflow subscriptions and,
+    for every non-hidden list, list-level workflow subscriptions. Results
+    are written to a CSV report. Subsites whose URL matches the configured
+    app-site prefix are skipped.
+
+.PREREQUISITES
+    - SharePointPnPPowerShellOnline module installed at the path referenced by $path
+    - A text file at $listOfSiteCollections containing one site collection URL per line
+    - Permissions to connect to each listed site (interactive web login)
+
+.EXAMPLE
+    PS> .\FindWorkflows.ps1
+    Reads C:\Temp\CHECK-SITES.txt, prompts for web login on each site, and
+    writes discovered workflows to C:\Temp\FOUND-WORKFLOWS.csv.
+
+.NOTES
+    Update $tenant, $path, $listOfSiteCollections and $outputFile below before running.
+#>
+
 # ==========================
 # CONFIGURE
 

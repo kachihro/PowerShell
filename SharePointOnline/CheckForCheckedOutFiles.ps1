@@ -1,3 +1,29 @@
+<#
+.SYNOPSIS
+    Reports all checked-out files across a set of SharePoint Online site collections.
+
+.DESCRIPTION
+    Connects to each site collection listed in a text file, then recursively
+    walks every subsite and document library, using a CAML query to find
+    items with a non-null CheckoutUser. For each checked-out file it records
+    the file name, site URL, checked-out-by user, and created/modified dates,
+    exporting the results to a CSV report. Subsites under '//ConocoPhillips-'
+    are skipped.
+
+.PREREQUISITES
+    - Microsoft.Online.SharePoint.PowerShell and SharePointPnPPowerShellOnline modules installed
+    - A text file at $listOfSiteCollections containing one site collection URL per line
+    - Permissions to connect to each listed site (interactive web login)
+
+.EXAMPLE
+    PS> .\CheckForCheckedOutFiles.ps1
+    Reads C:\Temp\CHECK-SITES.txt, prompts for web login on each site, and
+    writes checked-out file details to C:\Temp\CHECK-SITES-CHECKED-OUT-FILES.csv.
+
+.NOTES
+    Update $listOfSiteCollections and $outputFile below before running.
+#>
+
 # ==========================
 # CONFIGURE
 

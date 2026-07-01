@@ -1,7 +1,32 @@
- $listOfGroupEmails = "C:\Temp\GROUPS_ALL.txt"
+<#
+.SYNOPSIS
+    Disallows guest access on a list of Office 365 (Azure AD) unified groups.
+
+.DESCRIPTION
+    For each group email listed in a text file, looks up the group's Azure AD
+    object, removes any existing "group.unified.guest" directory setting, and
+    applies a new one with AllowToAddGuests set to $False, preventing guests
+    from being added to that group.
+
+.PREREQUISITES
+    - AzureADPreview module installed (Install-Module AzureADPreview)
+    - Global Administrator or Groups Administrator role in Azure AD
+    - A text file at $listOfGroupEmails containing one group email per line
+      (e.g. groupemail@tenant.onmicrosoft.com)
+
+.EXAMPLE
+    PS> .\DisallowGuestAccessForGroups.ps1
+    Connects to Azure AD (prompting for credentials), reads
+    C:\Temp\GROUPS_ALL.txt, and disables guest access for each listed group.
+
+.NOTES
+    Update $listOfGroupEmails below before running.
+#>
+
+$listOfGroupEmails = "C:\Temp\GROUPS_ALL.txt"
 
 Import-Module AzureADPreview
-Connect-AzureAD 
+Connect-AzureAD
 
 # define a new template with the extra property on it
 $template = Get-AzureADDirectorySettingTemplate | ? {$_.displayname -eq "group.unified.guest"}
