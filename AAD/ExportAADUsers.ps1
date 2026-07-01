@@ -1,4 +1,25 @@
-# Install-Module AzureAD
+<#
+.SYNOPSIS
+    Exports enabled member users from Azure AD to a CSV file, including manager details.
+
+.DESCRIPTION
+    Retrieves all enabled, member-type Azure AD users, looks up each user's manager
+    via Get-AzureADUserManager, and writes DisplayName, UserPrincipalName, JobTitle,
+    Department, Office and manager details to a CSV report.
+
+.PREREQUISITES
+    - AzureAD module installed (Install-Module AzureAD)
+    - Directory read permissions in Azure AD
+    - Write access to the output folder (C:\ExportData by default)
+
+.EXAMPLE
+    PS> .\ExportAADUsers.ps1
+    Connects to Azure AD (prompting for credentials) and writes the user export
+    to C:\ExportData\AAD_USERS.csv.
+
+.NOTES
+    Update $path below to change the output location.
+#>
 
 # Connect to Azure
 Connect-AzureAD

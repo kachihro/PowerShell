@@ -1,3 +1,28 @@
+<#
+.SYNOPSIS
+    Scans SharePoint Online site collections for lists using Nintex Forms.
+
+.DESCRIPTION
+    Connects to each site collection listed in a text file, then recursively
+    walks every subsite and non-hidden list, checking whether the list's
+    default content type has a Nintex-generated NewFormUrl (matching
+    '*NFLaunch*'). Any matches are exported to a CSV report. Subsites whose
+    URL matches the configured app-site prefix are skipped.
+
+.PREREQUISITES
+    - SharePointPnPPowerShellOnline (or PnP.PowerShell) module installed
+    - A text file at $listOfSiteCollections containing one site collection URL per line
+    - Permissions to connect to each listed site (interactive web login)
+
+.EXAMPLE
+    PS> .\FindNintexForms.ps1
+    Reads C:\Temp\SITES-TO-CHECK.txt, prompts for web login on each site, and
+    writes discovered Nintex forms to C:\Temp\Found-Nintex-Forms.csv.
+
+.NOTES
+    Update $tenant, $listOfSiteCollections and $outputFile below before running.
+#>
+
 # ====================================================
 
 $listOfSiteCollections = "C:\Temp\SITES-TO-CHECK.txt"

@@ -1,3 +1,30 @@
+<#
+.SYNOPSIS
+    Fixes the regional settings (locale and/or time zone) of SharePoint Online sites.
+
+.DESCRIPTION
+    Connects to each site collection listed in a text file and recursively
+    walks every subsite, optionally updating the web's time zone and/or
+    locale/culture (e.g. correcting a US-only MM/DD/YYYY date format to a
+    global DD/MM/YYYY format). Reports the before/after regional settings
+    for each web. Subsites whose URL matches the configured app-site prefix
+    are skipped.
+
+.PREREQUISITES
+    - SharePointPnPPowerShellOnline (or PnP.PowerShell) module installed
+    - A text file at $listOfSiteCollections containing one site collection URL per line
+    - Permissions to connect to each listed site (interactive web login)
+
+.EXAMPLE
+    PS> .\FixLocaleAndDateFormat.ps1
+    Reads C:\Temp\FixLocaleForSites.txt, prompts for web login on each site,
+    and applies the configured locale (and/or time zone) to every web.
+
+.NOTES
+    Update $fixTimeZone, $fixLocale, $NewCulture, $NewTimeZoneID, $tenant and
+    $listOfSiteCollections below before running.
+#>
+
 # ==========================
 
 $listOfSiteCollections = "C:\Temp\FixLocaleForSites.txt"

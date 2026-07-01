@@ -1,3 +1,27 @@
+<#
+.SYNOPSIS
+    Sets a list of SharePoint Online site collections to ReadOnly lock state.
+
+.DESCRIPTION
+    Reads a list of site collection URLs from a text file and, for each one,
+    connects and sets the site's lock state to ReadOnly via Set-PnPSite,
+    preventing further writes to the site.
+
+.PREREQUISITES
+    - SharePointPnPPowerShellOnline (or PnP.PowerShell) module installed
+    - SharePoint Online admin or site collection administrator permissions
+    - A text file at $listOfSiteCollections containing one site collection URL per line
+
+.EXAMPLE
+    PS> .\SetSiteCollectionReadOnly
+    Reads C:\Temp\LIST-OF-SITES.txt, prompts for web login on each site, and
+    sets each listed site collection to ReadOnly.
+
+.NOTES
+    Update $listOfSiteCollections below before running. To reverse this,
+    use Set-PnPSite -LockState Unlock.
+#>
+
 # ==========================
 # CONFIGURE
 $listOfSiteCollections = "C:\Temp\LIST-OF-SITES.txt"

@@ -1,3 +1,27 @@
+<#
+.SYNOPSIS
+    Reports the storage usage of a set of SharePoint Online site collections.
+
+.DESCRIPTION
+    Connects to each site collection listed in a text file, retrieves its
+    storage usage via Get-PnPSite -Includes Usage, formats the byte count
+    into a human-readable size (KB/MB/GB/TB), and exports the results to a
+    CSV report. Waits 2 seconds between sites to avoid throttling.
+
+.PREREQUISITES
+    - SharePointPnPPowerShellOnline (or PnP.PowerShell) module installed
+    - A text file at $listOfSiteCollections containing one site collection URL per line
+    - Permissions to connect to each listed site (interactive web login)
+
+.EXAMPLE
+    PS> .\CheckSiteSizes.ps1
+    Reads C:\Temp\CHECK-SITES.txt, prompts for web login on each site, and
+    writes storage sizes to C:\Temp\CHECK-SITE-SIZES.csv.
+
+.NOTES
+    Update $listOfSiteCollections and $outputFile below before running.
+#>
+
 # ==========================
 # CONFIGURE
 
