@@ -16,11 +16,3 @@ Nintex (for Office 365)
 
 
 ** Feel free to take/use - and edit as needed
-
----
-
-Waffle Assist (Chrome Extension)
-  - Coloured top bar above Microsoft 365 pages, with a searchable app launcher and a most-used apps row
-  - Usage tracking (extension storage + a `waffle_assist_top_apps` cookie) to surface the apps you use most
-  - Optional new-tab landing page for Microsoft 365
-  - See [`WaffleAssist/README.md`](WaffleAssist/README.md) for details and install instructions
