@@ -1,0 +1,252 @@
+:root {
+  --waffle-assist-bar-height: 40px;
+}
+
+html.waffle-assist-active {
+  scroll-padding-top: var(--waffle-assist-bar-height);
+}
+
+html.waffle-assist-active body {
+  margin-top: var(--waffle-assist-bar-height) !important;
+}
+
+#waffle-assist-bar {
+  all: initial;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--waffle-assist-bar-height);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+#waffle-assist-bar * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.wa-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.wa-btn:hover,
+.wa-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.wa-waffle-icon {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 2px;
+}
+
+.wa-waffle-icon span {
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+.wa-brand {
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.wa-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  padding: 0 8px;
+  height: 26px;
+  width: 240px;
+  max-width: 40vw;
+  transition: background 0.15s ease;
+}
+
+.wa-search-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.wa-search-wrap:focus-within .wa-search-input {
+  color: #201f1e;
+}
+
+.wa-search-wrap:focus-within .wa-search-icon {
+  color: #201f1e;
+}
+
+.wa-search-icon {
+  color: #fff;
+  font-size: 13px;
+  flex: none;
+}
+
+.wa-search-input {
+  all: unset;
+  color: #fff;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.wa-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.wa-spacer {
+  flex: 1;
+}
+
+.wa-mru {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wa-mru-tile {
+  all: unset;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.wa-mru-tile:hover,
+.wa-mru-tile:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+#waffle-assist-panel {
+  all: initial;
+  position: fixed;
+  top: var(--waffle-assist-bar-height);
+  left: 10px;
+  z-index: 2147483000;
+  width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  padding: 12px;
+  display: none;
+}
+
+#waffle-assist-panel.wa-open {
+  display: block;
+}
+
+#waffle-assist-panel * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.wa-panel-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #605e5c;
+  margin: 4px 2px 8px;
+  font-weight: 600;
+}
+
+.wa-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wa-app-tile {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.wa-app-tile:hover,
+.wa-app-tile:focus-visible {
+  background: #f3f2f1;
+}
+
+.wa-app-glyph {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wa-app-label {
+  font-size: 11px;
+  color: #201f1e;
+  line-height: 1.2;
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wa-empty {
+  color: #605e5c;
+  font-size: 12px;
+  padding: 8px 2px;
+}
+
+.wa-panel-footer {
+  border-top: 1px solid #edebe9;
+  margin-top: 4px;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wa-link-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 12px;
+  color: #0F6CBD;
+  padding: 4px 6px;
+}
+
+.wa-link-btn:hover {
+  text-decoration: underline;
+}

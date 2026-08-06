@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Waffle Assist Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1>Waffle Assist settings</h1>
+
+    <section>
+      <h2>Bar appearance</h2>
+      <label class="wa-row">
+        <span>Show the top bar on Microsoft 365 pages</span>
+        <input type="checkbox" id="wa-show-bar" />
+      </label>
+      <label class="wa-row">
+        <span>Bar colour</span>
+        <input type="color" id="wa-bar-color" />
+      </label>
+      <div class="wa-swatches" id="wa-swatches"></div>
+      <label class="wa-row">
+        <span>Show "most used" row in the bar</span>
+        <input type="checkbox" id="wa-show-most-used" />
+      </label>
+      <label class="wa-row">
+        <span>Use Waffle Assist as the new tab landing page</span>
+        <input type="checkbox" id="wa-newtab-enabled" />
+      </label>
+    </section>
+
+    <section>
+      <h2>Pinned apps</h2>
+      <p class="wa-hint">Shown first in the launcher and on the landing page.</p>
+      <div id="wa-pin-grid" class="wa-app-grid"></div>
+    </section>
+
+    <section>
+      <h2>Add a custom app</h2>
+      <form id="wa-add-app-form" class="wa-add-form">
+        <input type="text" id="wa-add-name" placeholder="Name" required />
+        <input type="url" id="wa-add-url" placeholder="https://…" required />
+        <input type="text" id="wa-add-glyph" placeholder="Initial" maxlength="2" required />
+        <input type="color" id="wa-add-color" value="#5C2D91" />
+        <button type="submit">Add app</button>
+      </form>
+      <ul id="wa-custom-list" class="wa-custom-list"></ul>
+    </section>
+
+    <section>
+      <h2>Usage data</h2>
+      <p class="wa-hint">
+        Waffle Assist counts how often you open each app so it can surface your
+        most-used apps. The current top apps are also mirrored into a
+        <code>waffle_assist_top_apps</code> cookie on the Microsoft 365 site
+        you're using.
+      </p>
+      <button id="wa-clear-usage" class="wa-secondary-btn">Clear usage history</button>
+    </section>
+
+    <p id="wa-saved-msg" class="wa-saved-msg" hidden>Saved</p>
+  </main>
+
+  <script src="../shared/apps.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

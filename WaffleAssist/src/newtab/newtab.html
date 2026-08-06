@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Microsoft 365 — Waffle Assist</title>
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <div id="wa-hero">
+    <div id="wa-hero-inner">
+      <p id="wa-greeting">Hello</p>
+      <label id="wa-newtab-search-wrap">
+        <span>&#128269;</span>
+        <input id="wa-newtab-search" type="text" placeholder="Find an app or search Microsoft 365" autocomplete="off" />
+      </label>
+    </div>
+  </div>
+
+  <main id="wa-newtab-main">
+    <section>
+      <h2>Pinned</h2>
+      <div id="wa-pinned-grid" class="wa-newtab-grid"></div>
+    </section>
+
+    <section>
+      <h2>Most used</h2>
+      <div id="wa-mostused-grid" class="wa-newtab-grid"></div>
+    </section>
+
+    <section>
+      <h2>All apps</h2>
+      <div id="wa-all-grid" class="wa-newtab-grid"></div>
+    </section>
+  </main>
+
+  <div id="wa-newtab-disabled" hidden>
+    <p>Waffle Assist's landing page is turned off.</p>
+    <button id="wa-newtab-enable">Turn it on</button>
+  </div>
+
+  <script src="../shared/apps.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
